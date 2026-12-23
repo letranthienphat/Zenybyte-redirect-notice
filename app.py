@@ -1,6 +1,5 @@
 import streamlit as st
 from pathlib import Path
-import time
 
 # Cấu hình trang
 st.set_page_config(
@@ -81,9 +80,13 @@ st.markdown(
             border-radius: 6px;
             margin-top: 2rem;
             text-align: center;
+            color: #1f77b4;
+        }
+        .contact-box * {
+            color: #1f77b4 !important;
         }
         .contact-box a {
-            color: #1f77b4;
+            color: #1f77b4 !important;
             font-weight: 600;
             text-decoration: none;
         }
@@ -104,32 +107,19 @@ if new_domain:
         unsafe_allow_html=True,
     )
 
-    # Nút chuyển hướng (mở tab mới)
+    # Nút chuyển hướng (mở tab mới) — chỉ chuyển hướng khi người dùng bấm
     st.link_button(
         f"➡️ Chuyển hướng đến {new_domain}",
         new_url,
         use_container_width=True,
         type="primary",
     )
-
-    # Tự động chuyển hướng bằng JS sau 3 giây
-    st.markdown(
-        f"""
-        <script>
-            setTimeout(function() {{
-                window.open("{new_url}", "_blank");
-            }}, 3000);
-        </script>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.caption("Bạn sẽ được tự động chuyển hướng sau vài giây (nếu trình duyệt cho phép).")
 else:
     st.warning(
         "⚠️ Chưa có thông tin tên miền mới. Vui lòng liên hệ quản trị viên."
     )
 
-# Thông tin liên hệ
+# Thông tin liên hệ — toàn bộ chữ màu xanh dương
 st.markdown(
     f"""
     <div class="contact-box">
